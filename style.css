@@ -877,3 +877,64 @@
 /* The homepage map is now a live map, not a decorative placeholder. */
 .map-placeholder::before,
 .map-placeholder::after { display: none; }
+
+
+/* Homepage refinement: hero, contact and navigation */
+.hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+}
+.hero-actions .instagram-button { margin: 0; min-width: 245px; }
+.btn-gold {
+    background: var(--gold) !important;
+    color: #3F433C !important;
+    box-shadow: 0 12px 30px rgba(209,168,75,.20) !important;
+}
+.btn-gold:hover { background: #c49a3f !important; }
+.location-layout { align-items: stretch; }
+.address-box {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.address-box .address { margin-bottom: 16px; }
+.home-contact-details { margin: 12px 0 20px; }
+.home-contact-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.home-contact-actions .instagram-button { min-width: 0; padding: 12px 14px; }
+.map-column { display: flex; flex-direction: column; min-width: 0; }
+.map-column .map-placeholder { flex: 1 1 auto; min-height: 360px; }
+.directions-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+.direction-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 9px 10px;
+    border-radius: 999px;
+    background: #e7eddc;
+    color: var(--deep-green);
+    border: 1px solid rgba(88,112,68,.18);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    transition: .2s ease;
+}
+.direction-button:hover { background: var(--light-green); transform: translateY(-2px); }
+.map-placeholder iframe { z-index: 1; }
+@media (max-width: 750px) {
+    .hero-actions { width: 100%; flex-direction: column; }
+    .hero-actions .instagram-button { width: min(100%, 340px); }
+    .location-layout { align-items: stretch; }
+    .map-column .map-placeholder { min-height: 300px; }
+    .directions-actions { grid-template-columns: 1fr; }
+    .home-contact-actions { grid-template-columns: 1fr; }
+}
