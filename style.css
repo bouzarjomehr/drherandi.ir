@@ -1,3 +1,33 @@
+/*
+ * ============================================================
+ * HERANDI BUTTON STYLE GUIDE
+ * ============================================================
+ * هر دکمه: ابتدا کلاس پایه .btn و سپس فقط یک کلاس ظاهری بگیرد.
+ *
+ * نمونه:
+ * <a class="btn btn-primary" href="#">اقدام اصلی</a>
+ *
+ * کلاس‌های ظاهری:
+ * .btn-primary   سبز تیره، اقدام اصلی و مهم
+ * .btn-secondary سبز روشن، اقدام ثانویه
+ * .btn-gold      طلایی روشن، اقدام ویژه یا مکمل
+ * .btn-dark      ذغالی، تأکید جدی و کنتراست بالا
+ * .btn-light     آیوری، مناسب پس‌زمینه‌های تیره
+ * .btn-outline   بدون زمینه، حاشیه‌دار و کم‌تأکید
+ * .btn-bale      سبز پسته‌ای، برای ارتباط در بله
+ *
+ * اندازه و چیدمان:
+ * .btn-sm        اندازه کوچک
+ * .btn-lg        اندازه بزرگ
+ * .btn-block     تمام عرض
+ * .btn-group     گروه دکمه‌ها با فاصله و چینش منعطف
+ * .btn-group--equal عرض برابر برای دکمه‌های گروه
+ *
+ * برای تغییر ظاهر یک دکمه، کلاس ظاهری آن را عوض کنید و .btn را نگه دارید.
+ * برای تغییر ظاهر سراسری، قواعد همین کلاس‌ها را در پایین فایل ویرایش کنید.
+ * ============================================================
+ */
+
 @font-face {
     font-family: "Peyda";
     src: url("./Fonts/Peyda-Thin.ttf") format("truetype");
@@ -1172,3 +1202,12 @@ body.contact-page {
 .contact-page .btn.btn-light,
 .contact-page .btn.btn-outline,
 .contact-page .btn.btn-bale { color: var(--deep-green); }
+
+
+/* Homepage contact grid: compact labels and consistent button height. */
+.home-contact-actions.btn-group > .btn {
+    min-height: 42px;
+    padding: 9px 10px;
+    font-size: 14px;
+    line-height: 1.45;
+}
