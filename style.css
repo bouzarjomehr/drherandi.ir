@@ -1162,3 +1162,13 @@ body.contact-page {
         transform: none;
     }
 }
+
+
+/* Contact-page link reset has higher specificity; preserve variant contrast. */
+.contact-page .btn.btn-primary { color: #fff; }
+.contact-page .btn.btn-secondary { color: var(--deep-green); }
+.contact-page .btn.btn-gold { color: #765b20; }
+.contact-page .btn.btn-dark { color: #fff; }
+.contact-page .btn.btn-light,
+.contact-page .btn.btn-outline,
+.contact-page .btn.btn-bale { color: var(--deep-green); }
