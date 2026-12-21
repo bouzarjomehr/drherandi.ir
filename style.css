@@ -239,41 +239,8 @@
             color: var(--charcoal);
         }
 
-        /* =========================================================
-           INSTAGRAM BUTTON
-           ========================================================= */
-
-        .instagram-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: var(--deep-green);
-            color: white;
-            padding: 13px 25px;
-            border-radius: 999px;
-            font-size: clamp(16px, 3vw, 20px);
-            font-weight: 600;
-
-            box-shadow:
-                0 12px 30px rgba(88, 112, 68, 0.18);
-
-            transition:
-                transform 0.25s ease,
-                box-shadow 0.25s ease,
-                background 0.25s ease;
-        }
-
-        .instagram-button:hover {
-            transform: translateY(-3px);
-
-            background: #4d633c;
-
-            box-shadow:
-                0 16px 36px rgba(88, 112, 68, 0.25);
-        }
-
-        .instagram-icon {
+        /* Instagram icon used inside the universal button component */
+.instagram-icon {
             width: 22px;
             height: 22px;
 
@@ -865,7 +832,7 @@
 .home-contact-details p { margin: 0; overflow-wrap: anywhere; }
 .home-contact-details a { color: var(--deep-green); font-weight: 700; }
 .home-contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.home-contact-actions .instagram-button { flex: 1 1 190px; text-align: center; }
+.home-contact-actions .btn { flex: 1 1 190px; text-align: center; }
 .map-placeholder { min-height: 360px; }
 .map-placeholder iframe { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; position: absolute; inset: 0; }
 @media (max-width: 750px) {
@@ -888,13 +855,7 @@
     gap: 14px;
     margin-top: 18px;
 }
-.hero-actions .instagram-button { margin: 0; min-width: 245px; }
-.btn-gold {
-    background: var(--gold) !important;
-    color: #3F433C !important;
-    box-shadow: 0 12px 30px rgba(209,168,75,.20) !important;
-}
-.btn-gold:hover { background: #c49a3f !important; }
+.hero-actions .btn { margin: 0; min-width: 245px; }
 .location-layout { align-items: stretch; }
 .address-box {
     display: flex;
@@ -904,7 +865,7 @@
 .address-box .address { margin-bottom: 16px; }
 .home-contact-details { margin: 12px 0 20px; }
 .home-contact-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.home-contact-actions .instagram-button { min-width: 0; padding: 12px 14px; }
+.home-contact-actions .btn { min-width: 0; padding: 12px 14px; }
 .map-column { display: flex; flex-direction: column; min-width: 0; }
 .map-column .map-placeholder { flex: 1 1 auto; min-height: 360px; }
 .directions-actions {
@@ -913,26 +874,10 @@
     gap: 10px;
     margin-top: 14px;
 }
-.direction-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 9px 10px;
-    border-radius: 999px;
-    background: #e7eddc;
-    color: var(--deep-green);
-    border: 1px solid rgba(88,112,68,.18);
-    font-size: 16px;
-    font-weight: 700;
-    text-align: center;
-    transition: .2s ease;
-}
-.direction-button:hover { background: var(--light-green); transform: translateY(-2px); }
 .map-placeholder iframe { z-index: 1; }
 @media (max-width: 750px) {
     .hero-actions { width: 100%; flex-direction: column; }
-    .hero-actions .instagram-button { width: min(100%, 340px); }
+    .hero-actions .btn { width: min(100%, 340px); }
     .location-layout { align-items: stretch; }
     .map-column .map-placeholder { min-height: 300px; }
     .directions-actions { grid-template-columns: 1fr; }
@@ -978,9 +923,6 @@ body.contact-page {
 .contact-page .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
 .contact-page .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 700; border: 1px solid transparent; transition: .2s; }
 .contact-page .btn:hover { transform: translateY(-2px); }
-.contact-page .primary { background: var(--contact-deep); color: #fff; }
-.contact-page .secondary { background: #fff; color: var(--contact-deep); border-color: var(--contact-line); }
-.contact-page .gold { background: #f5edda; color: #765b20; border-color: rgba(209,168,75,.3); }
 .contact-page .section { margin-top: 24px; background: #fff; border: 1px solid var(--contact-line); border-radius: 26px; padding: clamp(20px,4vw,32px); box-shadow: var(--contact-shadow); }
 .contact-page .section h2 { color: var(--contact-deep); font-size: 23px; margin: 0 0 18px; }
 .contact-page .details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
@@ -1009,4 +951,214 @@ body.contact-page {
 }
 @media (prefers-reduced-motion: reduce) {
     .contact-page .btn { transition: none; }
+}
+
+
+/* =========================================================
+   HERANDI UNIVERSAL BUTTON SYSTEM
+   Base: .btn
+   Variants: .btn-primary / .btn-secondary / .btn-gold /
+             .btn-dark / .btn-light / .btn-outline / .btn-bale
+   Sizes: .btn-sm / .btn-lg / .btn-block
+   Groups: .btn-group / .btn-group--equal
+   ========================================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease, color .22s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(175, 207, 114, .7);
+    outline-offset: 3px;
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--deep-green);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(88, 112, 68, .17);
+}
+.btn-primary:hover {
+    background: #4d633c;
+    box-shadow: 0 14px 30px rgba(88, 112, 68, .23);
+}
+
+.btn-secondary {
+    background: #e7eddc;
+    color: var(--deep-green);
+    border-color: rgba(88, 112, 68, .18);
+}
+.btn-secondary:hover {
+    background: var(--light-green);
+    border-color: rgba(88, 112, 68, .28);
+}
+
+.btn-gold {
+    background: #f5edda;
+    color: #765b20;
+    border-color: rgba(209, 168, 75, .35);
+    box-shadow: 0 10px 24px rgba(209, 168, 75, .12);
+}
+.btn-gold:hover {
+    background: #efe2c2;
+    border-color: rgba(209, 168, 75, .55);
+}
+
+.btn-dark {
+    background: var(--charcoal);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(63, 67, 60, .16);
+}
+.btn-dark:hover {
+    background: #30342e;
+}
+
+.btn-light {
+    background: var(--ivory);
+    color: var(--deep-green);
+    border-color: rgba(255, 255, 255, .65);
+}
+.btn-light:hover {
+    background: #fff;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--deep-green);
+    border-color: rgba(88, 112, 68, .35);
+}
+.btn-outline:hover {
+    background: rgba(213, 233, 155, .22);
+    border-color: var(--deep-green);
+}
+
+.btn-bale {
+    background: var(--pistachio);
+    color: #34442a;
+    border-color: rgba(88, 112, 68, .12);
+    box-shadow: 0 10px 24px rgba(88, 112, 68, .13);
+}
+.btn-bale:hover {
+    background: #9fbe63;
+}
+
+.btn-sm {
+    min-height: 38px;
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+.btn-lg {
+    min-height: 50px;
+    padding: 13px 25px;
+    font-size: clamp(16px, 3vw, 20px);
+    box-shadow: 0 12px 30px rgba(88, 112, 68, .18);
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+.btn-group {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-group > .btn {
+    flex: 1 1 150px;
+}
+
+.btn-group--equal > .btn {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* Keep the established page-specific layouts while sharing button styling. */
+.hero-actions.btn-group {
+    justify-content: center;
+}
+.hero-actions.btn-group > .btn {
+    flex: 0 1 auto;
+    min-width: 245px;
+}
+.home-contact-actions.btn-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.home-contact-actions.btn-group > .btn {
+    min-width: 0;
+    padding: 12px 14px;
+}
+.directions-actions.btn-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.directions-actions.btn-group > .btn {
+    min-width: 0;
+}
+.contact-page .actions.btn-group > .btn,
+.contact-page .route-actions.btn-group > .btn {
+    flex: 1 1 150px;
+}
+
+@media (max-width: 750px) {
+    .hero-actions.btn-group {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+    }
+    .hero-actions.btn-group > .btn {
+        width: min(100%, 340px);
+        min-width: 0;
+    }
+    .home-contact-actions.btn-group,
+    .directions-actions.btn-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .contact-page .btn {
+        width: 100%;
+    }
+    .contact-page .actions.btn-group,
+    .contact-page .route-actions.btn-group {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: none;
+    }
+    .btn:hover,
+    .btn:active {
+        transform: none;
+    }
 }
