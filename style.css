@@ -736,18 +736,7 @@
            ========================================================= */
 
         .footer {
-            position: absolute;
-
-            bottom: 20px;
-
-            left: 0;
-            right: 0;
-
-            text-align: center;
-
-            color: #777b72;
-
-            font-size: 16px;
+position: static; text-align: center; color: var(--contact-muted); font-size: 13px; padding: 26px 8px 0; 
         }
 
         /* =========================================================
