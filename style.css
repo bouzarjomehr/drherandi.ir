@@ -1242,3 +1242,37 @@ body.contact-page {
         margin-top: 24px;
     }
 }
+
+
+/* Mobile location section: stack contact, map, directions, then footer. */
+@media (max-width: 750px) {
+    .location.screen {
+        display: block;
+        min-height: 100svh;
+        padding: 44px 20px 24px;
+        overflow: hidden;
+    }
+    .location .location-layout {
+        display: grid;
+        width: min(100%, 520px);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        margin: 0 auto;
+    }
+    .location .address-box,
+    .location .map-column {
+        width: 100%;
+        min-width: 0;
+    }
+    .location .map-column .map-placeholder {
+        min-height: 300px;
+    }
+    .location .site-footer--home {
+        position: static;
+        display: block;
+        width: min(100%, 520px);
+        margin: 24px auto 0;
+        padding: 18px 12px;
+        clear: both;
+    }
+}
