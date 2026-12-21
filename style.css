@@ -735,9 +735,7 @@
            FOOTER
            ========================================================= */
 
-        .footer {
-position: static; text-align: center; color: var(--contact-muted); font-size: 13px; padding: 26px 8px 0; 
-        }
+        
 
         /* =========================================================
            REVEAL ANIMATION
@@ -958,7 +956,7 @@ body.contact-page {
 .contact-page .save-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .contact-page .save-row p { margin: 0; color: var(--contact-muted); max-width: 570px; }
 .contact-page .save-title { margin-bottom: 5px !important; }
-.contact-page .footer { position: static; text-align: center; color: var(--contact-muted); font-size: 13px; padding: 26px 8px 0; }
+.contact-page 
 @media (max-width: 620px) {
     .contact-page .topline { align-items: flex-start; }
     .contact-page .brand img { width: 44px; height: 44px; }
@@ -1199,4 +1197,48 @@ body.contact-page {
     padding: 9px 10px;
     font-size: 14px;
     line-height: 1.45;
+}
+
+
+/* =========================================================
+   SHARED SITE FOOTER
+   Shared visual styling; layout is controlled by modifier.
+   ========================================================= */
+.site-footer {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    color: #70756b;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+    padding: 22px 16px;
+    border-top: 1px solid rgba(88, 112, 68, .12);
+    background: rgba(243, 240, 231, .72);
+}
+
+.site-footer--home {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+}
+
+.site-footer--flow {
+    position: static;
+    margin-top: 28px;
+    border-radius: 0 0 22px 22px;
+}
+
+@media (max-width: 750px) {
+    .site-footer {
+        font-size: 13px;
+        padding: 18px 12px;
+    }
+    .site-footer--home {
+        position: static;
+        margin-top: 24px;
+    }
 }
