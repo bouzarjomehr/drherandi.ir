@@ -95,7 +95,7 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-snap-type: y mandatory;
+            /* Vertical scroll snapping disabled to prevent sections hiding under the fixed header. */
         }
 
         body {
@@ -121,8 +121,6 @@
             min-height: 100vh;
             min-height: 100svh;
 
-            scroll-snap-align: start;
-            scroll-snap-stop: always;
 
             position: relative;
             overflow: hidden;
@@ -1560,3 +1558,48 @@ body:not(.contact-page):not(.event-page) { padding-top: 78px; }
     .site-header-nav a::after,
     .site-header-social a { transition: none; }
 }
+
+
+/* =========================================================
+   GLOBAL FOOTER — markup is loaded from /footer.html
+   ========================================================= */
+.site-footer {
+    width: 100%;
+    margin: 0;
+    padding: 25px 20px;
+    border-top: 1px solid rgba(88,112,68,.15);
+    background: #F3F0E7;
+    color: #555d50;
+    text-align: center;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.9;
+}
+.site-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 22px;
+    width: min(1120px, 100%);
+    margin: 0 auto;
+}
+.site-footer-brand { color: #587044; font-weight: 800; }
+.site-footer-tagline { color: #777b72; }
+.site-footer-address { color: #62675e; }
+.site-footer-link {
+    color: #587044;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(88,112,68,.35);
+    text-underline-offset: 4px;
+}
+.site-footer-link:hover { color: #3F433C; }
+@media (max-width: 650px) {
+    .site-footer { padding: 20px 14px; font-size: 13px; }
+    .site-footer-inner { flex-direction: column; gap: 3px; }
+}
+
+/* Normal document scrolling keeps every section clear of the fixed header. */
+html { scroll-snap-type: none; }
+.screen { scroll-margin-top: 112px; }
