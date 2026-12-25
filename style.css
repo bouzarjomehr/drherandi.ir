@@ -749,9 +749,8 @@
                 transform 0.8s ease;
         }
 
-        .screen.visible .reveal {
+        .reveal.is-visible {
             opacity: 1;
-
             transform: translateY(0);
         }
 
@@ -1603,3 +1602,23 @@ body:not(.contact-page):not(.event-page) { padding-top: 78px; }
 /* Normal document scrolling keeps every section clear of the fixed header. */
 html { scroll-snap-type: none; }
 .screen { scroll-margin-top: 112px; }
+
+
+/* Shared header, reveal timing and mobile spacing refinements. */
+@media (max-width: 650px) {
+    body:not(.contact-page):not(.event-page) { padding-top: 88px; }
+}
+.reveal {
+    transition: opacity .48s ease, transform .48s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
