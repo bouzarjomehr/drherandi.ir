@@ -119,13 +119,13 @@
 
         .screen {
             min-height: 100vh;
-            min-height: 100svh;
+            min-height: 90svh;
 
 
             position: relative;
             overflow: hidden;
 
-            display: flex;
+            /* display: flex; */
             align-items: center;
             justify-content: center;
 
