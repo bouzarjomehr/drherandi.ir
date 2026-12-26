@@ -1609,7 +1609,7 @@ html { scroll-snap-type: none; }
     body:not(.contact-page):not(.event-page) { padding-top: 88px; }
 }
 .reveal {
-    transition: opacity .48s ease, transform .48s cubic-bezier(.2,.7,.2,1);
+    transition: opacity .78s ease, transform .78s cubic-bezier(.2,.7,.2,1);
 }
 .reveal.is-visible {
     opacity: 1;
@@ -1621,4 +1621,20 @@ html { scroll-snap-type: none; }
         transform: none;
         transition: none;
     }
+}
+
+
+/* Reveal whole page sections only as they enter the viewport. */
+.reveal-group > .reveal,
+.reveal-group .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+}
+.reveal-group.is-visible > .reveal,
+.reveal-group.is-visible .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.reveal-group:not(.is-visible) > .reveal {
+    opacity: 0;
 }
