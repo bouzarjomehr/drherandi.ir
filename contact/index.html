@@ -28,29 +28,46 @@
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"Pharmacy",
-    "name":"داروخانه دکتر یاسمن هرندی",
-    "alternateName":"Dr. Yasaman Herandi Pharmacy",
-    "url":"https://drherandi.ir/",
-    "telephone":["+98-938-076-3221","+98-35-3835-7927"],
-    "image":"https://drherandi.ir/assets/Logo_Herandi%20Pharmacy.svg",
-    "address":{
-      "@type":"PostalAddress",
-      "streetAddress":"یزد، صفائیه، بلوار دانشگاه، نرسیده به اطلسی، روبروی کوچه یاس‌برین",
-      "addressLocality":"یزد",
-      "addressRegion":"یزد",
-      "addressCountry":"IR"
-    },
-    "geo":{
-      "@type":"GeoCoordinates",
-      "latitude":31.8357417,
-      "longitude":54.3734619
-    },
-    "sameAs":[
-      "https://www.instagram.com/Dr.Herandi.Pharmacy/",
-      "https://neshan.org/maps/places/eb85bfd327a5247ad0bd14716834fad5",
-      "https://balad.ir/p/5xkH1qZFVgNOjg#15/31.8367/54.37772"
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://drherandi.ir/#website",
+        "url": "https://drherandi.ir/",
+        "name": "داروخانه دکتر یاسمن هرندی",
+        "inLanguage": "fa-IR",
+        "publisher": { "@id": "https://drherandi.ir/#pharmacy" }
+      },
+      {
+        "@type": "Pharmacy",
+        "@id": "https://drherandi.ir/#pharmacy",
+        "name": "داروخانه دکتر یاسمن هرندی",
+        "alternateName": "Dr. Yasaman Herandi Pharmacy",
+        "url": "https://drherandi.ir/",
+        "image": "https://drherandi.ir/assets/Logo_Herandi%20Pharmacy.svg",
+        "telephone": ["+98-35-3835-7927", "+98-938-076-3221"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "بلوار دانشگاه، نرسیده به اطلسی، روبروی کوچه یاس‌برین",
+          "addressLocality": "یزد",
+          "addressRegion": "یزد",
+          "addressCountry": "IR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 31.8357417,
+          "longitude": 54.3734619
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "یزد"
+        },
+        "sameAs": [
+          "https://www.instagram.com/Dr.Herandi.Pharmacy/",
+          "https://neshan.org/maps/places/eb85bfd327a5247ad0bd14716834fad5",
+          "https://balad.ir/p/5xkH1qZFVgNOjg"
+        ]
+      }
     ]
   }
   </script>
