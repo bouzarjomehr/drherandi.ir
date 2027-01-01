@@ -118,17 +118,11 @@
            ========================================================= */
 
         .screen {
-            min-height: 100vh;
-            min-height: 90svh;
-
-
             position: relative;
             overflow: hidden;
-
             /* display: flex; */
             align-items: center;
             justify-content: center;
-
             padding: 60px 24px;
         }
 
@@ -323,22 +317,13 @@
            ========================================================= */
 
         .scroll-indicator {
-            position: absolute;
-
-            bottom: 25px;
-            left: 50%;
-
-            transform: translateX(-50%);
-
             color: var(--deep-green);
-
             display: flex;
             flex-direction: column;
             align-items: center;
-
             font-size: 16px;
-
             opacity: 0.7;
+            margin-top: 40px;
         }
 
         .scroll-arrow {
